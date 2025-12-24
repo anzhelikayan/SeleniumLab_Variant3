@@ -1,0 +1,19 @@
+﻿using NUnit.Framework;
+using OpenQA.Selenium;
+
+namespace SeleniumLab_Variant3.Tests
+{
+    public class DynamicContentTests : BaseTest
+    {
+        [Test]
+        public void DynamicContent_Open_CheckRowsExist()
+        {
+            // 1) Открываем страницу Dynamic Content
+            driver.FindElement(By.LinkText("Dynamic Content")).Click();
+
+            // 2) Проверяем, что есть блоки контента (строки)
+            var rows = driver.FindElements(By.CssSelector("div.row"));
+            Assert.IsTrue(rows.Count > 0, "На странице не найдено ни одной строки динамического контента.");
+        }
+    }
+}
